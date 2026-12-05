@@ -1,4 +1,4 @@
-const CACHE = "artistry-suite-home-v1-4";
+const CACHE = "artistry-suite-home-v1-5";
 
 /* This worker is registered with scope "/", so it can be the org-root PWA.
  * It must not intercept or cache the other apps, which have their own
@@ -61,12 +61,37 @@ self.addEventListener("activate", function (event) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+function isNavigationOrHtml(request, pathname) {
+  if (request.mode === "navigate") return true;
+  if (request.destination === "document") return true;
+  if (pathname === "/" || pathname === "/index.html") return true;
+  var accept = request.headers.get("Accept") || request.headers.get("accept") || "";
+  return accept.indexOf("text/html") !== -1;
+}
+
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   if (isSiblingApp(url.pathname)) return;
   if (!isLauncherPath(url.pathname)) return;
+
+  if (isNavigationOrHtml(event.request, url.pathname)) {
+    event.respondWith(fetch(event.request).then(function (res) {
+      if (res && res.status === 200 && res.type === "basic") {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (cache) { cache.put(event.request, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.open(CACHE).then(function (cache) {
+        return cache.match(event.request, { ignoreSearch: true }).then(function (cached) {
+          return cached || cache.match("/index.html") || cache.match("/");
+        });
+      });
+    }));
+    return;
+  }
 
   event.respondWith(caches.open(CACHE).then(function (cache) {
     return cache.match(event.request, { ignoreSearch: true }).then(function (cached) {

@@ -16,7 +16,7 @@ A home-screen app for Artistry Pavers. It looks like one product, with five larg
 
 All five addresses live in one file, `config.js`. When AR has a web link (or another app moves), change only that file.
 
-Tapping an icon with a URL opens that app **in the same tab**, so an installed copy of this home screen keeps the other web apps inside the same window. The service worker is registered at `/` but only handles this home screen's own files. It does not intercept or cache `/artistry-launchpad/`, `/artistry-route/`, `/artistry-templates/`, or `/artistry-estimates/`, so those apps keep using their own service workers.
+Tapping an icon with a URL opens that app **in the same tab**, so an installed copy of this home screen keeps the other web apps inside the same window. The service worker is registered at `/` but only handles this home screen's own files. It does not intercept or cache `/artistry-launchpad/`, `/artistry-route/`, `/artistry-templates/`, or `/artistry-estimates/`, so those apps keep using their own service workers. When a new version is published, the installed app checks for it on open and when it is brought to the front, then reloads once the new service worker takes over, so you do not have to close and reopen it twice.
 
 On Android, the AR tile opens the installed measuring app (`com.artistry.armeasure`). If the app is not installed, or you are not on Android, it opens the latest release page.
 
@@ -29,7 +29,7 @@ A small light sits under each app's name.
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.3. This Launchpad rename is v1.4 on the local `rename-launchpad` preview branch and is not published until Victor approves it.
+The live site is v1.4. This auto-update work is v1.5 on the local `auto-update` preview branch and is not published until Victor approves it.
 
 ## Settings
 
@@ -40,7 +40,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.4)
+- Version (v1.5)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
