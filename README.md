@@ -2,17 +2,7 @@
 
 A home-screen app for Artistry Pavers. It looks like one product, with five large icons that each open their own app: Intake, Routes, Templates, Estimates, and AR.
 
-**This folder is a local preview.** Nothing has been published. The GitHub repo and live address wait on Victor's approval.
-
-## Open the preview
-
-From this folder:
-
-```bash
-python3 -m http.server 4173
-```
-
-Then open http://localhost:4173/ on a computer, or on a phone on the same network. On Android, Chrome can add it to the home screen (Install / Add to Home screen) so it runs like a regular app, including offline for this home screen itself.
+**Live at [https://artistry-suite.github.io/](https://artistry-suite.github.io/).** This is the GitHub Pages site for the `Artistry-Suite/Artistry-Suite.github.io` repo (manifest scope `/`). The other Artistry web apps stay in their own repos and folders under this domain.
 
 ## The five apps
 
@@ -26,7 +16,7 @@ Then open http://localhost:4173/ on a computer, or on a phone on the same networ
 
 All five addresses live in one file, `config.js`. When AR has a web link (or another app moves), change only that file.
 
-Tapping an icon with a URL opens that app **in the same tab**. That is the right fit for an installed PWA: a new tab would break out of the standalone window. Android Back returns to this home screen when the browser history allows it. If this app is later installed from a project URL such as `https://artistry-suite.github.io/artistry-suite-home/`, opening a sibling app is outside this app's install scope and may switch into Chrome or into that app's own installed icon. Hosting this home screen at `https://artistry-suite.github.io/` with a manifest scope of `/` would keep those hand-offs inside one installed window.
+Tapping an icon with a URL opens that app **in the same tab**, so an installed copy of this home screen keeps the other web apps inside the same window. The service worker is registered at `/` but only handles this home screen's own files. It does not intercept or cache `/artistry-launchpad/`, `/artistry-route/`, `/artistry-templates/`, or `/artistry-estimates/`, so those apps keep using their own service workers.
 
 ## Settings
 
@@ -43,8 +33,14 @@ Language, theme, and sound are stored under `artistry-suite-prefs` and, when you
 
 ## Icons
 
-Each tile uses that app’s current published icon: Intake is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, and AR is the black-to-green measuring icon Victor approved today. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
+Each tile uses that app’s current published icon: Intake is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, and AR is the black-to-green measuring icon Victor approved. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
 
-## Shipping
+## Local preview
 
-Do not create a GitHub repo, push, or turn on GitHub Pages until Victor approves. A natural project address would be `https://artistry-suite.github.io/artistry-suite-home/`. See the note above if the goal is a root address instead. After a publish, bump `APP_VERSION` in `app.js` and the `CACHE` name in `sw.js`.
+From this folder:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open http://localhost:4173/. After a publish, bump `APP_VERSION` in `app.js` and the `CACHE` name in `sw.js`.
