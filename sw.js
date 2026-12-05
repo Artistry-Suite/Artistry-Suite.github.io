@@ -1,4 +1,4 @@
-const CACHE = "artistry-suite-home-v1-1";
+const CACHE = "artistry-suite-home-v1-2";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./config.js",
   "./manifest.webmanifest", "./favicon.ico",

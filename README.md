@@ -37,13 +37,13 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.1)
+- Version (v1.2)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
 ## Icons
 
-Each tile reuses that app's own icon. Intake and Routes currently share the same paver icon in their repos, so those two tiles look alike except for the label. The AR tile is a sharp redraw of the official Artistry AR launcher glyph. Tile icons are unchanged for now — Victor is still sending redrawn ones. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
+Each tile uses that app’s current published icon: Intake is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, and AR is the black-to-green measuring icon Victor approved today. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
 
 ## Shipping
 
