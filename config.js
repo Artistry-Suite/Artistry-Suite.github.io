@@ -1,7 +1,8 @@
 /* Artistry Suite home — links to the five apps.
  * Tapping a tile opens that URL in the same tab.
  * To point an icon at a new address, change only this file.
- * Leave a url empty to keep the tile as a placeholder (used for AR until it has a web link).
+ * The AR url is the download page used on desktop and as the Android fallback.
+ * On Android the tile opens the installed app via an intent URL built in app.js.
  * Never put the client-list private key in this file or anywhere else in the repo.
  */
 window.ARTISTRY_SUITE_APPS = {
@@ -32,7 +33,7 @@ window.ARTISTRY_SUITE_APPS = {
   ar: {
     id: "ar",
     label: "AR",
-    url: "",
+    url: "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build7",
     icon: "icons/apps/ar.png"
   }
 };

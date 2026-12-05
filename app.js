@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.2";
+  var APP_VERSION = "v1.3";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -17,6 +17,13 @@
       intake: "Intake", routes: "Routes", templates: "Templates", estimates: "Estimates", ar: "AR",
       arNote: "Phone app",
       arSoon: "Artistry AR is the phone measuring app. It isn't a web app yet, so there's no link to open from here.",
+      statusLive: "Live",
+      statusUnreachable: "Not reachable",
+      statusInstalled: "Installed",
+      statusNotInstalled: "Not installed",
+      statusCantCheck: "Can't check",
+      statusChecking: "Checking…",
+      statusApp: "{name}: {status}",
       language: "Language",
       languageD: "Changes the buttons and menus. Shared with the other Artistry web apps on this device.",
       appearance: "Appearance", appearanceD: "Shared with the other Artistry web apps on this device.",
@@ -40,6 +47,13 @@
       intake: "Ingreso", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", ar: "AR",
       arNote: "App del teléfono",
       arSoon: "Artistry AR es la app de medición del teléfono. Todavía no es una app web, así que no hay un enlace para abrirla desde aquí.",
+      statusLive: "En línea",
+      statusUnreachable: "No accesible",
+      statusInstalled: "Instalada",
+      statusNotInstalled: "No instalada",
+      statusCantCheck: "No se puede comprobar",
+      statusChecking: "Comprobando…",
+      statusApp: "{name}: {status}",
       language: "Idioma",
       languageD: "Cambia los botones y menús. Se comparte con las otras apps web de Artistry en este dispositivo.",
       appearance: "Apariencia", appearanceD: "Se comparte con las otras apps web de Artistry en este dispositivo.",
@@ -206,6 +220,7 @@
     });
     $("version-label").textContent = t("version", { v: APP_VERSION });
     $("home-version").textContent = APP_VERSION;
+    applyStatusLabels();
   }
   function applyTheme() {
     var light = settings.theme === "light";
@@ -262,15 +277,27 @@
   });
 
   /* ---------------- app tiles ---------------- */
+  var AR_PACKAGE = "com.artistry.armeasure";
+  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build7";
+  var AR_INTENT = "intent://open#Intent;scheme=artistryar;package=com.artistry.armeasure;S.browser_fallback_url=" + encodeURIComponent(AR_FALLBACK) + ";end";
+  var STATUS_TIMEOUT_MS = 4000;
+  var STATUS_CLASSES = "is-checking is-live is-down is-installed is-missing is-unknown";
+  var statusState = {};
+  var statusTimer = null;
+  var statusGen = 0;
+
   function appsConfig() { return window.ARTISTRY_SUITE_APPS || {}; }
   function appUrl(id) {
     var a = appsConfig()[id];
     return a && a.url ? String(a.url).trim() : "";
   }
+  function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
+  function arLaunchUrl() { return isAndroid() ? AR_INTENT : (appUrl("ar") || AR_FALLBACK); }
+
   function updateAppLinks() {
     document.querySelectorAll(".app-tile").forEach(function (el) {
       var id = el.getAttribute("data-app");
-      var url = appUrl(id);
+      var url = id === "ar" ? (appUrl("ar") || AR_FALLBACK) : appUrl(id);
       var note = el.querySelector(".app-note");
       if (url) {
         el.setAttribute("href", url);
@@ -284,7 +311,7 @@
   document.querySelectorAll(".app-tile").forEach(function (el) {
     el.addEventListener("click", function (e) {
       var id = el.getAttribute("data-app");
-      var url = appUrl(id);
+      var url = id === "ar" ? arLaunchUrl() : appUrl(id);
       if (!url) {
         e.preventDefault();
         toast(t("arSoon"), true);
@@ -295,6 +322,119 @@
       setTimeout(function () { window.location.assign(url); }, 80);
     });
   });
+
+  /* ---------------- status lights ---------------- */
+  function statusLabel(state) {
+    if (state === "live") return t("statusLive");
+    if (state === "down") return t("statusUnreachable");
+    if (state === "installed") return t("statusInstalled");
+    if (state === "missing") return t("statusNotInstalled");
+    if (state === "unknown") return t("statusCantCheck");
+    return t("statusChecking");
+  }
+  function statusClass(state) {
+    if (state === "live") return "is-live";
+    if (state === "down") return "is-down";
+    if (state === "installed") return "is-installed";
+    if (state === "missing") return "is-missing";
+    if (state === "unknown") return "is-unknown";
+    return "is-checking";
+  }
+  function applyStatusLabels() {
+    document.querySelectorAll(".status-dot[data-status]").forEach(function (dot) {
+      var id = dot.id && dot.id.indexOf("status-") === 0 ? dot.id.slice(7) : "";
+      var state = statusState[id] || "checking";
+      var label = statusLabel(state);
+      var nameEl = dot.parentNode && dot.parentNode.querySelector(".app-name");
+      var name = nameEl ? nameEl.textContent : id;
+      var full = t("statusApp", { name: name, status: label });
+      dot.setAttribute("aria-label", full);
+      dot.setAttribute("title", label);
+    });
+  }
+  function setStatus(id, state) {
+    statusState[id] = state;
+    var dot = $("status-" + id);
+    if (!dot) return;
+    STATUS_CLASSES.split(" ").forEach(function (c) { dot.classList.remove(c); });
+    dot.classList.add(statusClass(state));
+    applyStatusLabels();
+  }
+  function probeUrls(appUrl) {
+    var base = new URL(appUrl, location.href);
+    var root = base.href.charAt(base.href.length - 1) === "/" ? base.href : base.href + "/";
+    var bust = String(Date.now());
+    var manifest = new URL("manifest.webmanifest", root);
+    manifest.searchParams.set("_", bust);
+    var index = new URL(root);
+    index.searchParams.set("_", bust);
+    return [manifest.toString(), index.toString()];
+  }
+  function fetchOk(url, signal) {
+    /* No custom headers: they would trigger a CORS preflight, and a local
+     * preview checks the live apps cross-origin. cache: "no-store" plus the
+     * cache-busting query string is enough. */
+    return fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      credentials: "omit",
+      redirect: "follow",
+      signal: signal
+    }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+  }
+  function checkWebApp(appUrl) {
+    if (!navigator.onLine) return Promise.resolve("down");
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, STATUS_TIMEOUT_MS);
+    var urls = probeUrls(appUrl);
+    return fetchOk(urls[0], ctrl.signal).then(function (ok) {
+      if (ok) return "live";
+      return fetchOk(urls[1], ctrl.signal).then(function (ok2) { return ok2 ? "live" : "down"; });
+    }).then(function (state) {
+      clearTimeout(timer);
+      return state;
+    }, function () {
+      clearTimeout(timer);
+      return "down";
+    });
+  }
+  function canCheckInstalledApps() {
+    return typeof navigator.getInstalledRelatedApps === "function" && isAndroid();
+  }
+  function checkArInstalled() {
+    if (!canCheckInstalledApps()) return Promise.resolve("unknown");
+    return navigator.getInstalledRelatedApps().then(function (apps) {
+      var list = Array.isArray(apps) ? apps : [];
+      var found = list.some(function (a) {
+        var id = a && (a.id || a.packageId || "");
+        return id === AR_PACKAGE || (a && a.platform === "play" && id === AR_PACKAGE);
+      });
+      return found ? "installed" : "missing";
+    }).catch(function () { return "unknown"; });
+  }
+  function runStatusCheck() {
+    var gen = ++statusGen;
+    var cfg = appsConfig();
+    ["intake", "routes", "templates", "estimates"].forEach(function (id) {
+      setStatus(id, "checking");
+      var url = appUrl(id);
+      var done = url ? checkWebApp(url) : Promise.resolve("down");
+      done.then(function (state) { if (gen === statusGen) setStatus(id, state); });
+    });
+    setStatus("ar", "checking");
+    checkArInstalled().then(function (state) { if (gen === statusGen) setStatus("ar", state); });
+  }
+  function scheduleStatusCheck(immediate) {
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { statusTimer = null; runStatusCheck(); }, immediate ? 0 : 250);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") scheduleStatusCheck();
+  });
+  window.addEventListener("focus", function () { scheduleStatusCheck(); });
+  window.addEventListener("online", function () { scheduleStatusCheck(true); });
+  window.addEventListener("offline", function () { scheduleStatusCheck(true); });
 
   /* ---------------- client list connection ---------------- */
   function sheetConfigured() { return !!(settings.sheetUrl && settings.sheetKey); }
@@ -335,6 +475,7 @@
   /* ---------------- boot ---------------- */
   refresh();
   showView("home");
+  scheduleStatusCheck(true);
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {}); });

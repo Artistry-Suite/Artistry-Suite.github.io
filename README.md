@@ -18,6 +18,19 @@ All five addresses live in one file, `config.js`. When AR has a web link (or ano
 
 Tapping an icon with a URL opens that app **in the same tab**, so an installed copy of this home screen keeps the other web apps inside the same window. The service worker is registered at `/` but only handles this home screen's own files. It does not intercept or cache `/artistry-launchpad/`, `/artistry-route/`, `/artistry-templates/`, or `/artistry-estimates/`, so those apps keep using their own service workers.
 
+On Android, the AR tile opens the installed measuring app (`com.artistry.armeasure`). If the app is not installed, or you are not on Android, it opens the latest release page.
+
+## Status lights
+
+A small light sits under each app's name.
+
+- Intake, Routes, Templates, and Estimates: green means that app's site is reachable (a same-origin, no-store check of its manifest). Red means it could not be reached, or the device is offline. Amber means the check is still running.
+- AR: green means the phone app is installed (`getInstalledRelatedApps` finds `com.artistry.armeasure`). Red means it is not installed. Gray means this browser cannot check (desktop or non-Chrome). The install check only goes green after an AR build that lists this site in its asset statements is installed.
+
+Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
+
+This v1.3 work lives on the local `status-lights` preview branch and is not published until Victor approves it.
+
 ## Settings
 
 The same set the other Artistry web apps use, minus per-app options that don't apply here:
@@ -27,7 +40,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.2)
+- Version (v1.3)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
