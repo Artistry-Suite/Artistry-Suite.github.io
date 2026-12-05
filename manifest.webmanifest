@@ -1,7 +1,7 @@
 {
   "name": "Artistry Suite",
   "short_name": "Artistry Suite",
-  "description": "Home screen for the Artistry Suite apps: Intake, Routes, Templates, Estimates, and AR.",
+  "description": "Home screen for the Artistry Suite apps: Launchpad, Routes, Templates, Estimates, and AR.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

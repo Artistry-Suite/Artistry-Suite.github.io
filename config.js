@@ -8,7 +8,7 @@
 window.ARTISTRY_SUITE_APPS = {
   intake: {
     id: "intake",
-    label: "Intake",
+    label: "Launchpad",
     url: "https://artistry-suite.github.io/artistry-launchpad/",
     icon: "icons/apps/intake.png"
   },

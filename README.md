@@ -1,6 +1,6 @@
 # Artistry Suite
 
-A home-screen app for Artistry Pavers. It looks like one product, with five large icons that each open their own app: Intake, Routes, Templates, Estimates, and AR.
+A home-screen app for Artistry Pavers. It looks like one product, with five large icons that each open their own app: Launchpad, Routes, Templates, Estimates, and AR.
 
 **Live at [https://artistry-suite.github.io/](https://artistry-suite.github.io/).** This is the GitHub Pages site for the `Artistry-Suite/Artistry-Suite.github.io` repo (manifest scope `/`). The other Artistry web apps stay in their own repos and folders under this domain.
 
@@ -8,7 +8,7 @@ A home-screen app for Artistry Pavers. It looks like one product, with five larg
 
 | Icon | Opens |
 |---|---|
-| Intake | https://artistry-suite.github.io/artistry-launchpad/ |
+| Launchpad | https://artistry-suite.github.io/artistry-launchpad/ |
 | Routes | https://artistry-suite.github.io/artistry-route/ |
 | Templates | https://artistry-suite.github.io/artistry-templates/ |
 | Estimates | https://artistry-suite.github.io/artistry-estimates/ |
@@ -24,12 +24,12 @@ On Android, the AR tile opens the installed measuring app (`com.artistry.armeasu
 
 A small light sits under each app's name.
 
-- Intake, Routes, Templates, and Estimates: green means that app's site is reachable (a same-origin, no-store check of its manifest). Red means it could not be reached, or the device is offline. Amber means the check is still running.
+- Launchpad, Routes, Templates, and Estimates: green means that app's site is reachable (a same-origin, no-store check of its manifest). Red means it could not be reached, or the device is offline. Amber means the check is still running.
 - AR: green means the phone app is installed (`getInstalledRelatedApps` finds `com.artistry.armeasure`). Red means it is not installed. Gray means this browser cannot check (desktop or non-Chrome). The install check only goes green after an AR build that lists this site in its asset statements is installed.
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-This v1.3 work lives on the local `status-lights` preview branch and is not published until Victor approves it.
+The live site is v1.3. This Launchpad rename is v1.4 on the local `rename-launchpad` preview branch and is not published until Victor approves it.
 
 ## Settings
 
@@ -40,13 +40,13 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.3)
+- Version (v1.4)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
 ## Icons
 
-Each tile uses that app’s current published icon: Intake is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, and AR is the black-to-green measuring icon Victor approved. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
+Each tile uses that app’s current published icon: Launchpad is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, and AR is the black-to-green measuring icon Victor approved. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the five-icon home screen.
 
 ## Local preview
 

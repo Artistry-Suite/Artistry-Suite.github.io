@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.3";
+  var APP_VERSION = "v1.4";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -14,7 +14,7 @@
   var UI = {
     en: {
       home: "Home", hub: "Hub", settings: "Settings",
-      intake: "Intake", routes: "Routes", templates: "Templates", estimates: "Estimates", ar: "AR",
+      intake: "Launchpad", routes: "Routes", templates: "Templates", estimates: "Estimates", ar: "AR",
       arNote: "Phone app",
       arSoon: "Artistry AR is the phone measuring app. It isn't a web app yet, so there's no link to open from here.",
       statusLive: "Live",
@@ -44,7 +44,7 @@
     },
     es: {
       home: "Inicio", hub: "Central", settings: "Ajustes",
-      intake: "Ingreso", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", ar: "AR",
+      intake: "Launchpad", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", ar: "AR",
       arNote: "App del teléfono",
       arSoon: "Artistry AR es la app de medición del teléfono. Todavía no es una app web, así que no hay un enlace para abrirla desde aquí.",
       statusLive: "En línea",
