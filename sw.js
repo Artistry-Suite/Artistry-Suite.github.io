@@ -1,10 +1,10 @@
-const CACHE = "artistry-suite-home-v1-0";
+const CACHE = "artistry-suite-home-v1-1";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./config.js",
   "./manifest.webmanifest", "./favicon.ico",
   "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png",
-  "./icons/apple-touch-icon.png",
+  "./icons/apple-touch-icon.png", "./icons/hub.svg",
   "./icons/apps/intake.png", "./icons/apps/routes.png",
   "./icons/apps/templates.png", "./icons/apps/estimates.png", "./icons/apps/ar.png",
   "./sounds/click.mp3", "./assets/logo.png"
