@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Artistry Suite</title>
+  <meta name="description" content="Home screen for the Artistry Suite apps: Intake, Routes, Templates, Estimates, and AR.">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Artistry Suite">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="app">
+  <header>
+    <button type="button" class="icon-btn hidden" id="home-btn" data-i18n-aria="home" aria-label="Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+    </button>
+    <img id="brand-logo" src="assets/logo.png" alt="Artistry Suite for Hardscaping Experts" width="380" height="79">
+    <button type="button" class="icon-btn mute" id="mute-btn" aria-pressed="false" aria-label="Mute sounds" data-sound="none">
+      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v4h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+    </button>
+  </header>
+
+  <!-- ===================== HOME ===================== -->
+  <div id="view-home" class="view">
+    <div class="app-grid" id="app-grid">
+      <a class="app-tile" data-app="intake" href="#">
+        <span class="app-icon"><img src="icons/apps/intake.png" alt="" width="512" height="512"></span>
+        <span class="app-name" data-i18n="intake">Intake</span>
+      </a>
+      <a class="app-tile" data-app="routes" href="#">
+        <span class="app-icon"><img src="icons/apps/routes.png" alt="" width="512" height="512"></span>
+        <span class="app-name" data-i18n="routes">Routes</span>
+      </a>
+      <a class="app-tile" data-app="templates" href="#">
+        <span class="app-icon"><img src="icons/apps/templates.png" alt="" width="512" height="512"></span>
+        <span class="app-name" data-i18n="templates">Templates</span>
+      </a>
+      <a class="app-tile" data-app="estimates" href="#">
+        <span class="app-icon"><img src="icons/apps/estimates.png" alt="" width="512" height="512"></span>
+        <span class="app-name" data-i18n="estimates">Estimates</span>
+      </a>
+      <a class="app-tile ar" data-app="ar" href="#">
+        <span class="app-icon"><img src="icons/apps/ar.png" alt="" width="512" height="512"></span>
+        <span class="app-name" data-i18n="ar">AR</span>
+        <span class="app-note hidden" data-i18n="arNote">Phone app</span>
+      </a>
+    </div>
+    <button type="button" class="gear" id="go-settings" data-sound="none" data-i18n-aria="settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94a7.5 7.5 0 0 0 .06-.94 7.5 7.5 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.42.49.42h3.8c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+    <p class="home-version" id="home-version">v1.0</p>
+  </div>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <div id="view-settings" class="view hidden">
+    <section class="s">
+      <h2 data-i18n="settings">Settings</h2>
+      <div class="set-row">
+        <p class="t" data-i18n="language">Language</p>
+        <p class="d" data-i18n="languageD">Changes the buttons and menus. Shared with the other Artistry web apps on this device.</p>
+        <button type="button" class="seg" data-setting="lang" data-value="en">English</button>
+        <button type="button" class="seg" data-setting="lang" data-value="es">Español</button>
+      </div>
+      <div class="set-row">
+        <p class="t" data-i18n="appearance">Appearance</p>
+        <p class="d" data-i18n="appearanceD">Shared with the other Artistry web apps on this device.</p>
+        <button type="button" class="seg" data-setting="theme" data-value="dark" data-i18n="dark">Dark</button>
+        <button type="button" class="seg" data-setting="theme" data-value="light" data-i18n="light">Light</button>
+      </div>
+      <div class="set-row">
+        <p class="t" data-i18n="sound">Sound</p>
+        <button type="button" class="seg" data-setting="sound" data-value="on" data-i18n="on">On</button>
+        <button type="button" class="seg" data-setting="sound" data-value="off" data-i18n="off">Off</button>
+      </div>
+      <div class="set-row">
+        <p class="t" data-i18n="sheetTitle">Client list connection</p>
+        <p class="d" data-i18n="sheetD">Lets the Artistry apps pick clients from your Artistry Suite Data sheet.</p>
+        <p class="hint" data-i18n="sheetShared">Shared with other Artistry apps on this device</p>
+        <label class="lbl" for="sheet-url" data-i18n="sheetUrl">Connection URL</label>
+        <input class="field" id="sheet-url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+        <label class="lbl second" for="sheet-key" data-i18n="sheetKey">Private key</label>
+        <input class="field" id="sheet-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="sheetKeyPh" placeholder="Paste your key">
+        <button type="button" class="primary" id="sheet-test" data-i18n="testConn">Test connection</button>
+        <p class="hint" id="sheet-status"></p>
+      </div>
+      <div class="set-row">
+        <p class="t" data-i18n="backup">Backup &amp; Restore</p>
+        <p class="d" data-i18n="backupD">This home screen doesn't keep projects of its own. Back up estimates, visits, and templates from those apps. The connection key is never included in a backup.</p>
+      </div>
+    </section>
+    <p class="version" id="version-label">Artistry Suite · v1.0</p>
+  </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
