@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.5";
+  var APP_VERSION = "v1.6";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -278,7 +278,7 @@
 
   /* ---------------- app tiles ---------------- */
   var AR_PACKAGE = "com.artistry.armeasure";
-  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build7";
+  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build8";
   var AR_INTENT = "intent://open#Intent;scheme=artistryar;package=com.artistry.armeasure;S.browser_fallback_url=" + encodeURIComponent(AR_FALLBACK) + ";end";
   var STATUS_TIMEOUT_MS = 4000;
   var STATUS_CLASSES = "is-checking is-live is-down is-installed is-missing is-unknown";
