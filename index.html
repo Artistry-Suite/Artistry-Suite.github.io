@@ -79,11 +79,22 @@
   <!-- ===================== HOME ===================== -->
   <div id="view-home" class="view">
     <div class="app-grid" id="app-grid">
-      <a class="app-tile" data-app="intake" href="#" aria-describedby="status-intake">
-        <span class="app-icon"><img src="icons/apps/intake.png" alt="" width="512" height="512"></span>
-        <span class="app-name" data-i18n="intake">Launchpad</span>
-        <span class="status-dot is-checking" id="status-intake" data-status role="img" aria-label="Checking…" title="Checking…"></span>
-      </a>
+      <div class="tile-slot launchpad-slot">
+        <a class="app-tile" data-app="intake" href="#" aria-describedby="status-intake">
+          <span class="app-icon"><img src="icons/apps/intake.png" alt="" width="512" height="512"></span>
+          <span class="app-name" data-i18n="intake">Launchpad</span>
+          <span class="status-dot is-checking" id="status-intake" data-status role="img" aria-label="Checking…" title="Checking…"></span>
+        </a>
+        <div class="copy-row" id="launchpad-copy-row">
+          <button type="button" class="copy-link-btn" id="copy-launchpad" data-i18n-aria="copyLaunchpad" aria-label="Copy the Launchpad link to send to a client">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+            <span data-i18n="copyLink">Copy link</span>
+          </button>
+          <button type="button" class="share-link-btn hidden" id="share-launchpad" data-i18n-aria="shareLaunchpad" aria-label="Share the Launchpad link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>
+          </button>
+        </div>
+      </div>
       <a class="app-tile" data-app="routes" href="#" aria-describedby="status-routes">
         <span class="app-icon"><img src="icons/apps/routes.png" alt="" width="512" height="512"></span>
         <span class="app-name" data-i18n="routes">Routes</span>
@@ -108,7 +119,7 @@
     <button type="button" class="gear" id="go-settings" data-sound="none" data-i18n-aria="settings" aria-label="Settings">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94a7.5 7.5 0 0 0 .06-.94 7.5 7.5 0 0 0-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.5 7.5 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.42.49.42h3.8c.24 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
     </button>
-    <p class="home-version" id="home-version">v1.6</p>
+    <p class="home-version" id="home-version">v1.7</p>
     <div class="status-legend" id="status-legend">
       <span class="leg"><span class="status-dot is-live" aria-hidden="true"></span><span data-i18n="statusLive">Live</span></span>
       <span class="leg"><span class="status-dot is-down" aria-hidden="true"></span><span data-i18n="statusUnreachable">Not reachable</span></span>
@@ -155,7 +166,7 @@
         <p class="d" data-i18n="backupD">This home screen doesn't keep projects of its own. Back up estimates, visits, and templates from those apps. The connection key is never included in a backup.</p>
       </div>
     </section>
-    <p class="version" id="version-label">Artistry Suite · v1.6</p>
+    <p class="version" id="version-label">Artistry Suite · v1.7</p>
   </div>
   </div>
 

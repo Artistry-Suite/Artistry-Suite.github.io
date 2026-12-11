@@ -364,3 +364,61 @@ body.light .gear { border-color: var(--btn-border); color: var(--label); }
 @media (min-height: 800px) {
   .app-icon { width: 124px; height: 124px; border-radius: 28px; }
 }
+
+.tile-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 168px;
+}
+.tile-slot .app-tile { max-width: 160px; }
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  width: 100%;
+}
+.copy-link-btn, .share-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+.copy-link-btn {
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.copy-link-btn svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--gold); }
+.share-link-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex: 0 0 44px;
+  color: var(--gold);
+}
+.share-link-btn svg { width: 20px; height: 20px; display: block; }
+.copy-link-btn:active, .share-link-btn:active { transform: scale(.97); }
+.copy-link-btn:focus-visible, .share-link-btn:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .copy-link-btn { font-size: 12px; padding: 8px 8px; }
+}

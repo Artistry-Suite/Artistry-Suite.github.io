@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.6";
+  var APP_VERSION = "v1.7";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -24,6 +24,13 @@
       statusCantCheck: "Can't check",
       statusChecking: "Checking…",
       statusApp: "{name}: {status}",
+      copyLink: "Copy link",
+      copyLaunchpad: "Copy the Launchpad link to send to a client",
+      shareLaunchpad: "Share the Launchpad link",
+      linkCopied: "Link copied",
+      linkCopyFail: "Couldn't copy the link. The link is {url}",
+      shareTitle: "Artistry Pavers – Client info",
+      shareText: "Please fill in your info for your Artistry Pavers estimate.",
       language: "Language",
       languageD: "Changes the buttons and menus. Shared with the other Artistry web apps on this device.",
       appearance: "Appearance", appearanceD: "Shared with the other Artistry web apps on this device.",
@@ -54,6 +61,13 @@
       statusCantCheck: "No se puede comprobar",
       statusChecking: "Comprobando…",
       statusApp: "{name}: {status}",
+      copyLink: "Copiar enlace",
+      copyLaunchpad: "Copiar el enlace de Launchpad para enviarlo a un cliente",
+      shareLaunchpad: "Compartir el enlace de Launchpad",
+      linkCopied: "Enlace copiado",
+      linkCopyFail: "No se pudo copiar el enlace. El enlace es {url}",
+      shareTitle: "Artistry Pavers – Client info",
+      shareText: "Por favor llene su información para su estimado de Artistry Pavers.",
       language: "Idioma",
       languageD: "Cambia los botones y menús. Se comparte con las otras apps web de Artistry en este dispositivo.",
       appearance: "Apariencia", appearanceD: "Se comparte con las otras apps web de Artistry en este dispositivo.",
@@ -471,6 +485,62 @@
       st.textContent = err && err.message === "unauthorized" ? t("testBadKey") : t("testFail");
     });
   });
+
+  /* ---------------- copy / share the client Launchpad link ---------------- */
+  // The client-facing link is the clean public Launchpad URL: no #setup (staff setup), no key.
+  // Launchpad's own staff Share button uses this same URL.
+  var LAUNCHPAD_CLIENT_URL = "https://artistry-suite.github.io/artistry-launchpad/";
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = !!(document.execCommand && document.execCommand("copy"));
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyLaunchpadLink() {
+    function done() { toast(t("linkCopied")); }
+    function fallback() {
+      if (legacyCopy(LAUNCHPAD_CLIENT_URL)) done();
+      else toast(t("linkCopyFail", { url: LAUNCHPAD_CLIENT_URL }), true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LAUNCHPAD_CLIENT_URL).then(done, fallback);
+    } else fallback();
+  }
+  function shareLaunchpadLink() {
+    if (!navigator.share) { copyLaunchpadLink(); return; }
+    navigator.share({ title: t("shareTitle"), text: t("shareText"), url: LAUNCHPAD_CLIENT_URL }).catch(function (e) {
+      if (e && e.name === "AbortError") return;
+      copyLaunchpadLink();
+    });
+  }
+  (function bindCopyRow() {
+    var copyBtn = $("copy-launchpad");
+    var shareBtn = $("share-launchpad");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        copyLaunchpadLink();
+      });
+    }
+    if (shareBtn) {
+      if (typeof navigator.share === "function") shareBtn.classList.remove("hidden");
+      shareBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        shareLaunchpadLink();
+      });
+    }
+  })();
 
   /* ---------------- boot ---------------- */
   refresh();

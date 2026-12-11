@@ -29,7 +29,12 @@ A small light sits under each app's name.
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.6. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 8 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build8.
+The live site is v1.6. The Copy link preview is v1.7 on the local `copy-link` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 8 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build8.
+
+
+## Copy link
+
+Under the Launchpad tile there is a **Copy link** button (Spanish: **Copiar enlace**). It copies the client-facing Launchpad URL `https://artistry-suite.github.io/artistry-launchpad/` so it can be sent to a client. That is the clean public link: it does not include `#setup`, which puts Launchpad into staff mode, and it does not include the client-list key. Tapping Copy link does not open Launchpad. When the browser supports the share sheet, a Share button sits beside it and shares the same URL.
 
 ## Settings
 
@@ -40,7 +45,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.6)
+- Version (v1.7)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
