@@ -203,10 +203,7 @@ body.light header .icon-btn { background: rgba(255,255,255,.12); border-color: r
   user-select: none;
 }
 .app-tile.ar {
-  grid-column: 1 / -1;
-  margin-top: 10px;
   max-width: 160px;
-  justify-self: center;
 }
 .app-icon {
   width: 112px;

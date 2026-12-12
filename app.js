@@ -1,20 +1,21 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.7";
+  var APP_VERSION = "v1.8";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
     { key: "ae-settings", lang: "lang", theme: "theme", sound: "sound" },
     { key: "lp-settings", lang: "lang", theme: "theme" },
     { key: "route-settings", lang: "lang", theme: "theme", sound: "sound" },
-    { key: "artistry-settings", lang: "appLang", theme: "theme", sound: "sound" }
+    { key: "artistry-settings", lang: "appLang", theme: "theme", sound: "sound" },
+    { key: "asp-settings", lang: "lang", theme: "theme", sound: "sound" }
   ];
 
   var UI = {
     en: {
       home: "Home", hub: "Hub", settings: "Settings",
-      intake: "Launchpad", routes: "Routes", templates: "Templates", estimates: "Estimates", ar: "AR",
+      intake: "Launchpad", routes: "Routes", templates: "Templates", estimates: "Estimates", siteplan: "Site Plan", ar: "AR",
       arNote: "Phone app",
       arSoon: "Artistry AR is the phone measuring app. It isn't a web app yet, so there's no link to open from here.",
       statusLive: "Live",
@@ -51,7 +52,7 @@
     },
     es: {
       home: "Inicio", hub: "Central", settings: "Ajustes",
-      intake: "Launchpad", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", ar: "AR",
+      intake: "Launchpad", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", siteplan: "Plano de sitio", ar: "AR",
       arNote: "App del teléfono",
       arSoon: "Artistry AR es la app de medición del teléfono. Todavía no es una app web, así que no hay un enlace para abrirla desde aquí.",
       statusLive: "En línea",
@@ -292,7 +293,7 @@
 
   /* ---------------- app tiles ---------------- */
   var AR_PACKAGE = "com.artistry.armeasure";
-  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build8";
+  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build9";
   var AR_INTENT = "intent://open#Intent;scheme=artistryar;package=com.artistry.armeasure;S.browser_fallback_url=" + encodeURIComponent(AR_FALLBACK) + ";end";
   var STATUS_TIMEOUT_MS = 4000;
   var STATUS_CLASSES = "is-checking is-live is-down is-installed is-missing is-unknown";
@@ -429,7 +430,7 @@
   function runStatusCheck() {
     var gen = ++statusGen;
     var cfg = appsConfig();
-    ["intake", "routes", "templates", "estimates"].forEach(function (id) {
+    ["intake", "routes", "templates", "estimates", "siteplan"].forEach(function (id) {
       setStatus(id, "checking");
       var url = appUrl(id);
       var done = url ? checkWebApp(url) : Promise.resolve("down");

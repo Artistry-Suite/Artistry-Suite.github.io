@@ -1,4 +1,4 @@
-const CACHE = "artistry-suite-home-v1-7";
+const CACHE = "artistry-suite-home-v1-8";
 
 /* This worker is registered with scope "/", so it can be the org-root PWA.
  * It must not intercept or cache the other apps, which have their own
@@ -7,7 +7,8 @@ const SIBLING_PREFIXES = [
   "/artistry-launchpad",
   "/artistry-route",
   "/artistry-templates",
-  "/artistry-estimates"
+  "/artistry-estimates",
+  "/artistry-site-plan"
 ];
 
 const ASSETS = [
