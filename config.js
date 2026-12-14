@@ -16,7 +16,7 @@ window.ARTISTRY_SUITE_APPS = {
     id: "routes",
     label: "Routes",
     url: "https://artistry-suite.github.io/artistry-route/",
-    icon: "icons/apps/routes.png"
+    icon: "/artistry-route/icons/icon-512.png"
   },
   templates: {
     id: "templates",

@@ -38,7 +38,7 @@ Next to each status light, a small label shows that app's version, for example `
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.8. The version labels preview is v1.9 on the local `version-labels` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
+The live site is v1.9. The Routes icon preview is v1.10 on the local `routes-icon` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
 
 
 ## Copy link
@@ -54,13 +54,13 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.9)
+- Version (v1.10)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
 ## Icons
 
-Each tile uses that app’s current published icon: Launchpad is the paver rocket, Routes is the dotted route with pins, Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, Site Plan uses the Site Plan app's own published icon at `/artistry-site-plan/icons/icon-512.png` (so a later icon change needs no hub change), and AR is the black-to-green measuring icon Victor approved. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the home screen.
+Each tile uses that app’s current published icon: Launchpad is the paver rocket, Routes uses the Routes app's own published icon at `/artistry-route/icons/icon-512.png` (blue, yellow, and red pins on a gold dotted route, so a later icon change needs no hub change), Templates is the gold-edged paver tile, Estimates is the cream document with the red PDF tag, Site Plan uses the Site Plan app's own published icon at `/artistry-site-plan/icons/icon-512.png` (so a later icon change needs no hub change), and AR is the black-to-green measuring icon Victor approved. This home screen's own install icon is the gold AS monogram with a double gold ring on deep green. The Settings header uses the lettered Hub glyph (gold app letters in rings) to go back to the home screen.
 
 ## Local preview
 

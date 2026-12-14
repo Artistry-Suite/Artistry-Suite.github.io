@@ -1,4 +1,4 @@
-const CACHE = "artistry-suite-home-v1-9";
+const CACHE = "artistry-suite-home-v1-10";
 
 /* This worker is registered with scope "/", so it can be the org-root PWA.
  * It must not intercept or cache the other apps, which have their own
