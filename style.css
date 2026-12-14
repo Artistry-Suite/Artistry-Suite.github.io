@@ -247,7 +247,27 @@ body.light .app-icon {
   background: #8a938c;
   box-shadow: 0 0 0 2px rgba(138,147,140,.22);
 }
-.app-tile .status-dot { margin-top: -2px; }
+/* Light and version label sit side by side, centered as a pair under the name. */
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: -2px;
+  min-height: 14px;
+  max-width: 100%;
+}
+.app-version {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+  color: var(--muted-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.app-version[hidden] { display: none; }
+body.light .app-version { color: #4d5b52; }
 .status-dot.is-checking {
   background: #e0b34a;
   box-shadow: 0 0 8px rgba(224,179,74,.55);

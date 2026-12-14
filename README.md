@@ -28,9 +28,17 @@ A small light sits under each app's name.
 - Launchpad, Routes, Templates, Estimates, and Site Plan: green means that app's site is reachable (a same-origin, no-store check of its manifest). Red means it could not be reached, or the device is offline. Amber means the check is still running.
 - AR: green means the phone app is installed (`getInstalledRelatedApps` finds `com.artistry.armeasure`). Red means it is not installed. Gray means this browser cannot check (desktop or non-Chrome). The install check only goes green after an AR build that lists this site in its asset statements is installed.
 
+## Version labels
+
+Next to each status light, a small label shows that app's version, for example `v1.11.1`. The light and the label are centered together under the app name, so the light sits slightly left of center.
+
+- Launchpad, Routes, Templates, Estimates, and Site Plan: the version is read live on every status check. The launcher fetches the app's manifest and page with `no-store` and a cache-busting query, looks for the app's `APP_VERSION = "vX.Y"` declaration in the page, and if it is not there (Launchpad, Routes, Estimates, and Site Plan keep it in `app.js`), reads the app's own scripts, `app.js` first. Only that declaration is used: version text printed in the HTML can be a placeholder, and service worker cache names do not always match the app version.
+- If the app is not reachable, or no `APP_VERSION` can be found, the label is hidden and the light stays centered as before. A wrong or old number is never shown.
+- AR is a native Android app, so its version cannot be read from the web. Its label shows the latest released build, taken from the release link in `config.js` (currently `Build 13`). Update that link when a new AR build is released.
+
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.7. The Site Plan tile preview is v1.8 on the local `site-plan-tile` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 9 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build9.
+The live site is v1.8. The version labels preview is v1.9 on the local `version-labels` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
 
 
 ## Copy link
@@ -46,7 +54,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.8)
+- Version (v1.9)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 

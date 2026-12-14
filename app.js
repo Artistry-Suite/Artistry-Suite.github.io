@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.8";
+  var APP_VERSION = "v1.9";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -293,7 +293,7 @@
 
   /* ---------------- app tiles ---------------- */
   var AR_PACKAGE = "com.artistry.armeasure";
-  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build9";
+  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13";
   var AR_INTENT = "intent://open#Intent;scheme=artistryar;package=com.artistry.armeasure;S.browser_fallback_url=" + encodeURIComponent(AR_FALLBACK) + ";end";
   var STATUS_TIMEOUT_MS = 4000;
   var STATUS_CLASSES = "is-checking is-live is-down is-installed is-missing is-unknown";
@@ -360,9 +360,12 @@
       var id = dot.id && dot.id.indexOf("status-") === 0 ? dot.id.slice(7) : "";
       var state = statusState[id] || "checking";
       var label = statusLabel(state);
-      var nameEl = dot.parentNode && dot.parentNode.querySelector(".app-name");
+      var tile = dot.closest(".app-tile");
+      var nameEl = tile && tile.querySelector(".app-name");
       var name = nameEl ? nameEl.textContent : id;
       var full = t("statusApp", { name: name, status: label });
+      var ver = $("version-" + id);
+      if (ver && !ver.hidden && ver.textContent) full += " · " + ver.textContent;
       dot.setAttribute("aria-label", full);
       dot.setAttribute("title", label);
     });
@@ -385,33 +388,116 @@
     index.searchParams.set("_", bust);
     return [manifest.toString(), index.toString()];
   }
-  function fetchOk(url, signal) {
+  function fetchProbe(url, signal) {
     /* No custom headers: they would trigger a CORS preflight, and a local
      * preview checks the live apps cross-origin. cache: "no-store" plus the
-     * cache-busting query string is enough. */
+     * cache-busting query string is enough. Returns the response, or null. */
     return fetch(url, {
       method: "GET",
       cache: "no-store",
       credentials: "omit",
       redirect: "follow",
       signal: signal
-    }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+    }).then(function (r) { return r.ok ? r : null; }).catch(function () { return null; });
   }
-  function checkWebApp(appUrl) {
-    if (!navigator.onLine) return Promise.resolve("down");
+  function readText(res) {
+    if (!res) return Promise.resolve("");
+    return res.text().catch(function () { return ""; });
+  }
+
+  /* ---------------- app version labels ---------------- */
+  /* Each web app declares its version as APP_VERSION = "vX.Y" (or "vX.Y.Z").
+   * Templates keeps it inline in index.html; the others keep it in app.js.
+   * Only that declaration is trusted. The version text printed in an app's
+   * HTML can be a placeholder (Estimates ships "v1.0" until its app.js runs),
+   * and the service worker cache names do not always match the app version
+   * (Launchpad cache v1-14 vs app v1.11.1), so neither is used. */
+  var APP_VERSION_RE = /\bAPP_VERSION\s*=\s*["']v?(\d+(?:\.\d+){1,3})["']/;
+  function versionFromSource(text) {
+    var m = APP_VERSION_RE.exec(text || "");
+    return m ? "v" + m[1] : "";
+  }
+  function appRoot(url) {
+    var base = new URL(url, location.href);
+    var root = base.href.charAt(base.href.length - 1) === "/" ? base.href : base.href + "/";
+    return new URL(root);
+  }
+  function scriptUrls(html, root) {
+    /* Same-origin scripts the page loads, app.js first, vendor libraries never. */
+    var out = [], re = /<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi, m;
+    while ((m = re.exec(html || ""))) {
+      var src = m[1];
+      if (/^(data|blob):/i.test(src)) continue;
+      var u;
+      try { u = new URL(src, root); } catch (e) { continue; }
+      if (u.origin !== root.origin || u.pathname.indexOf("/vendor/") !== -1) continue;
+      if (u.pathname.indexOf(root.pathname) !== 0) continue;
+      out.push(u);
+    }
+    out.sort(function (a, b) {
+      var aa = /(^|\/)app\.js$/.test(a.pathname) ? 0 : 1;
+      var bb = /(^|\/)app\.js$/.test(b.pathname) ? 0 : 1;
+      return aa - bb;
+    });
+    return out.slice(0, 3).map(function (u) { return u.pathname; });
+  }
+  function readVersionFromScripts(paths, root, bust, signal) {
+    var i = 0;
+    function next() {
+      if (i >= paths.length) return Promise.resolve("");
+      var path = paths[i++];
+      var u = new URL(path, root.href);
+      u.searchParams.set("_", bust);
+      return fetchProbe(u.toString(), signal).then(readText).then(function (text) {
+        return versionFromSource(text) || next();
+      });
+    }
+    return next();
+  }
+  function checkWebApp(url) {
+    /* One probe decides both the light and the version label. */
+    if (!navigator.onLine) return Promise.resolve({ state: "down", version: "" });
     var ctrl = new AbortController();
     var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, STATUS_TIMEOUT_MS);
-    var urls = probeUrls(appUrl);
-    return fetchOk(urls[0], ctrl.signal).then(function (ok) {
-      if (ok) return "live";
-      return fetchOk(urls[1], ctrl.signal).then(function (ok2) { return ok2 ? "live" : "down"; });
-    }).then(function (state) {
-      clearTimeout(timer);
-      return state;
-    }, function () {
-      clearTimeout(timer);
-      return "down";
-    });
+    var urls = probeUrls(url);
+    var root = appRoot(url);
+    var bust = String(Date.now());
+    function finish(result) { clearTimeout(timer); return result; }
+    return fetchProbe(urls[0], ctrl.signal).then(function (manifestRes) {
+      if (manifestRes) {
+        /* Manifest reachable: the app is live. Read its page for the version. */
+        return fetchProbe(urls[1], ctrl.signal).then(readText).then(function (html) {
+          var v = versionFromSource(html);
+          if (v || !html) return { state: "live", version: v };
+          return readVersionFromScripts(scriptUrls(html, root), root, bust, ctrl.signal)
+            .then(function (v2) { return { state: "live", version: v2 }; });
+        });
+      }
+      /* No manifest: fall back to the page itself, as the light check did before. */
+      return fetchProbe(urls[1], ctrl.signal).then(function (indexRes) {
+        if (!indexRes) return { state: "down", version: "" };
+        return readText(indexRes).then(function (html) {
+          var v = versionFromSource(html);
+          if (v) return { state: "live", version: v };
+          return readVersionFromScripts(scriptUrls(html, root), root, bust, ctrl.signal)
+            .then(function (v2) { return { state: "live", version: v2 }; });
+        });
+      });
+    }).then(finish, function () { return finish({ state: "down", version: "" }); });
+  }
+  /* AR is a native Android app, so its installed version cannot be read from
+   * the web. The label shows the latest released build, taken from the
+   * release link the AR tile falls back to. */
+  function arBuildLabel() {
+    var m = /build(\d+)/i.exec(appUrl("ar") || AR_FALLBACK);
+    return m ? "Build " + m[1] : "";
+  }
+  function setVersion(id, text) {
+    var el = $("version-" + id);
+    if (!el) return;
+    el.textContent = text || "";
+    el.hidden = !text;
+    applyStatusLabels();
   }
   function canCheckInstalledApps() {
     return typeof navigator.getInstalledRelatedApps === "function" && isAndroid();
@@ -433,10 +519,16 @@
     ["intake", "routes", "templates", "estimates", "siteplan"].forEach(function (id) {
       setStatus(id, "checking");
       var url = appUrl(id);
-      var done = url ? checkWebApp(url) : Promise.resolve("down");
-      done.then(function (state) { if (gen === statusGen) setStatus(id, state); });
+      var done = url ? checkWebApp(url) : Promise.resolve({ state: "down", version: "" });
+      done.then(function (res) {
+        if (gen !== statusGen) return;
+        setStatus(id, res.state);
+        /* Only show a version that was just read from the live app. */
+        setVersion(id, res.state === "live" ? res.version : "");
+      });
     });
     setStatus("ar", "checking");
+    setVersion("ar", arBuildLabel());
     checkArInstalled().then(function (state) { if (gen === statusGen) setStatus("ar", state); });
   }
   function scheduleStatusCheck(immediate) {
