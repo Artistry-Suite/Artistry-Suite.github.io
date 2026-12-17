@@ -1,4 +1,4 @@
-/* Artistry Suite home — links to the six apps.
+/* Artistry Suite home — links to the seven apps.
  * Tapping a tile opens that URL in the same tab.
  * To point an icon at a new address, change only this file.
  * The AR url is the download page used on desktop and as the Android fallback.
@@ -35,6 +35,12 @@ window.ARTISTRY_SUITE_APPS = {
     label: "Site Plan",
     url: "https://artistry-suite.github.io/artistry-site-plan/",
     icon: "/artistry-site-plan/icons/icon-512.png"
+  },
+  cam: {
+    id: "cam",
+    label: "Cam",
+    url: "https://artistry-suite.github.io/artistry-cam/",
+    icon: "/artistry-cam/icons/icon-512.png"
   },
   ar: {
     id: "ar",

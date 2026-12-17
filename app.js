@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.10";
+  var APP_VERSION = "v1.11";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -9,13 +9,16 @@
     { key: "lp-settings", lang: "lang", theme: "theme" },
     { key: "route-settings", lang: "lang", theme: "theme", sound: "sound" },
     { key: "artistry-settings", lang: "appLang", theme: "theme", sound: "sound" },
-    { key: "asp-settings", lang: "lang", theme: "theme", sound: "sound" }
+    { key: "asp-settings", lang: "lang", theme: "theme", sound: "sound" },
+    /* Artistry Cam keeps sound in ac-settings. It has no language or theme
+     * setting yet (English and dark only), so only sound is synced. */
+    { key: "ac-settings", sound: "sound" }
   ];
 
   var UI = {
     en: {
       home: "Home", hub: "Hub", settings: "Settings",
-      intake: "Launchpad", routes: "Routes", templates: "Templates", estimates: "Estimates", siteplan: "Site Plan", ar: "AR",
+      intake: "Launchpad", routes: "Routes", templates: "Templates", estimates: "Estimates", siteplan: "Site Plan", cam: "Cam", ar: "AR",
       arNote: "Phone app",
       arSoon: "Artistry AR is the phone measuring app. It isn't a web app yet, so there's no link to open from here.",
       statusLive: "Live",
@@ -52,7 +55,7 @@
     },
     es: {
       home: "Inicio", hub: "Central", settings: "Ajustes",
-      intake: "Launchpad", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", siteplan: "Plano de sitio", ar: "AR",
+      intake: "Launchpad", routes: "Rutas", templates: "Plantillas", estimates: "Estimados", siteplan: "Plano de sitio", cam: "Cam", ar: "AR",
       arNote: "App del teléfono",
       arSoon: "Artistry AR es la app de medición del teléfono. Todavía no es una app web, así que no hay un enlace para abrirla desde aquí.",
       statusLive: "En línea",
@@ -133,8 +136,8 @@
   function writeSiblingPrefs() {
     SIBLINGS.forEach(function (s) {
       var cur = readJson(s.key) || {};
-      cur[s.lang] = settings.lang;
-      cur[s.theme] = settings.theme;
+      if (s.lang) cur[s.lang] = settings.lang;
+      if (s.theme) cur[s.theme] = settings.theme;
       if (s.sound) cur[s.sound] = settings.sound;
       writeJson(s.key, cur);
     });
@@ -412,7 +415,9 @@
    * HTML can be a placeholder (Estimates ships "v1.0" until its app.js runs),
    * and the service worker cache names do not always match the app version
    * (Launchpad cache v1-14 vs app v1.11.1), so neither is used. */
-  var APP_VERSION_RE = /\bAPP_VERSION\s*=\s*["']v?(\d+(?:\.\d+){1,3})["']/;
+  /* The version is the first token inside the quotes. A trailing note such as
+   * Artistry Cam's "v1.0 (preview)" is ignored, so the label shows "v1.0". */
+  var APP_VERSION_RE = /\bAPP_VERSION\s*=\s*["']v?(\d+(?:\.\d+){1,3})(?:\s[^"']*)?["']/;
   function versionFromSource(text) {
     var m = APP_VERSION_RE.exec(text || "");
     return m ? "v" + m[1] : "";
@@ -516,7 +521,7 @@
   function runStatusCheck() {
     var gen = ++statusGen;
     var cfg = appsConfig();
-    ["intake", "routes", "templates", "estimates", "siteplan"].forEach(function (id) {
+    ["intake", "routes", "templates", "estimates", "siteplan", "cam"].forEach(function (id) {
       setStatus(id, "checking");
       var url = appUrl(id);
       var done = url ? checkWebApp(url) : Promise.resolve({ state: "down", version: "" });
