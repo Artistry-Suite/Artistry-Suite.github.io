@@ -431,49 +431,62 @@ body.light .gear { border-color: var(--btn-border); color: var(--label); }
 }
 
 /* ---- v1.11: seven apps ----
- * Launchpad is the only tile with extra buttons, so it becomes a full-width
- * featured card on top. The other six apps (Routes, Templates, Estimates,
- * Site Plan, Cam, AR) form a symmetrical 2 x 3 grid under it. */
+ * Launchpad is the only tile with extra buttons, so it gets the top row.
+ * The row is a 1fr auto 1fr grid: the Launchpad tile sits in the middle
+ * column, exactly on the page center, and the Copy link and Share buttons
+ * are stacked in the right column next to it. The other six apps
+ * (Routes, Templates, Estimates, Site Plan, Cam, AR) form a symmetrical
+ * 2 x 3 grid under it. */
 .app-grid > .launchpad-slot { grid-column: 1 / -1; }
 .launchpad-slot {
-  flex-direction: row;
-  justify-content: center;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
   max-width: 360px;
-  padding: 10px 12px;
-  border-radius: 22px;
-  border: 1px solid var(--card-border);
-  background: linear-gradient(160deg, rgba(53,94,59,.22), rgba(15,20,17,.55) 70%);
-}
-body.light .launchpad-slot {
-  background: linear-gradient(160deg, #ffffff, #f1f5f1);
-  box-shadow: 0 6px 18px rgba(27,36,30,.08);
+  padding: 2px 0;
 }
 .launchpad-slot .app-tile {
+  grid-column: 2;
   width: auto;
   max-width: none;
-  flex: 0 0 auto;
   gap: 6px;
 }
 .launchpad-slot .app-icon,
 .launchpad-slot .app-tile .app-icon { width: 92px; height: 92px; border-radius: 22px; }
 .launchpad-slot .app-name { font-size: 15px; }
 .launchpad-slot .copy-row {
-  flex-direction: row;
-  align-items: center;
+  grid-column: 3;
+  justify-self: start;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   margin-top: 0;
   width: auto;
-  flex: 0 1 auto;
   min-width: 0;
 }
 .launchpad-slot .copy-link-btn {
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 8px 18px;
-  font-size: 14px;
+  padding: 8px 12px;
+  font-size: 13px;
 }
-/* Six apps under the card: slightly smaller icons keep everything on one screen. */
+/* When Share is available the two buttons match, so the stack reads as a pair. */
+.launchpad-slot .copy-row:has(.share-link-btn:not(.hidden)) .copy-link-btn { width: 100%; }
+.launchpad-slot .share-link-btn {
+  width: 100%;
+  min-width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--btn-text);
+}
+.launchpad-slot .share-link-btn svg { color: var(--gold); }
+.launchpad-slot .share-link-btn .share-label { white-space: nowrap; }
+/* Six apps under the top row: slightly smaller icons keep everything on one screen. */
 .app-grid .app-tile .app-icon { width: 92px; height: 92px; border-radius: 22px; }
 .app-grid { gap: 14px 18px; padding: 4px 0 8px; }
 .app-tile { gap: 7px; }
@@ -483,9 +496,10 @@ body.light .launchpad-slot {
 .home-version { margin: 8px 0 4px; }
 
 @media (max-width: 360px) {
-  .launchpad-slot { gap: 12px; padding: 8px 10px; }
+  .launchpad-slot { column-gap: 8px; }
   .launchpad-slot .app-icon, .launchpad-slot .app-tile .app-icon { width: 80px; height: 80px; border-radius: 20px; }
-  .launchpad-slot .copy-link-btn { padding: 8px 14px; font-size: 13px; }
+  .launchpad-slot .copy-link-btn { padding: 8px 10px; font-size: 12.5px; }
+  .launchpad-slot .share-link-btn { font-size: 12.5px; }
   .app-grid .app-tile .app-icon { width: 80px; height: 80px; border-radius: 20px; }
   .app-grid { gap: 10px 12px; }
 }
@@ -493,7 +507,6 @@ body.light .launchpad-slot {
  * legend still fits on one screen. */
 @media (max-height: 900px) {
   #view-home { padding-top: 8px; }
-  .launchpad-slot { padding-top: 6px; padding-bottom: 6px; }
   .launchpad-slot .app-icon, .launchpad-slot .app-tile .app-icon { width: 76px; height: 76px; border-radius: 18px; }
   .app-grid .app-tile .app-icon { width: 74px; height: 74px; border-radius: 18px; }
   .app-grid { gap: 8px 12px; }

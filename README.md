@@ -24,7 +24,7 @@ On Android, the AR tile opens the installed measuring app (`com.artistry.armeasu
 
 ## Layout (v1.11)
 
-Launchpad is the only tile with extra buttons, so it sits in a full-width featured card at the top, with its icon, name, light, and version on the left and **Copy link** and **Share** side by side on the right. The other six apps form a symmetrical 2 x 3 grid under it: Routes and Templates, then Estimates and Site Plan, then Cam and AR. Icons are sized so the whole home screen, including the Settings gear, version, and legend, fits on one phone screen without scrolling at 412 x 915 and 360 x 800.
+Launchpad is the only tile with extra buttons, so it gets the top row. That row is a `1fr auto 1fr` grid, so the Launchpad icon, name, light, and version sit exactly on the page center, lined up with the center of the grid below, whether or not Share is shown. **Copy link** and **Share** are stacked on the right, next to the centered icon. Share shows its icon and a short label (Spanish: **Compartir**). The other six apps form a symmetrical 2 x 3 grid under it: Routes and Templates, then Estimates and Site Plan, then Cam and AR. Icons are sized so the whole home screen, including the Settings gear, version, and legend, fits on one phone screen without scrolling at 412 x 915 and 360 x 800.
 
 ## Status lights
 
