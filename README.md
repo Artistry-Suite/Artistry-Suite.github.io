@@ -26,6 +26,10 @@ On Android, the AR tile opens the installed measuring app (`com.artistry.armeasu
 
 Launchpad is the only tile with extra buttons, so it gets the top row. That row is a `1fr auto 1fr` grid, so the Launchpad icon, name, light, and version sit exactly on the page center, lined up with the center of the grid below, whether or not Share is shown. **Copy link** and **Share** are stacked on the right, next to the centered icon. Share shows its icon and a short label (Spanish: **Compartir**). The other six apps form a symmetrical 2 x 3 grid under it: Routes and Templates, then Estimates and Site Plan, then Cam and AR. In v1.12 all seven icons are a little bigger: 106 px at 412 x 915 (was 92 px), 86 px on shorter phones such as 393 x 873 and 360 x 800 (was 74 px), and 76 px at 360 x 740 (was 66 px). Tile names went from 15 px to 16 px, version labels from 11.5 px to 12.5 px, and the Copy link and Share text from 13 px to 14 px. The header, page padding, and gaps are slightly tighter so the whole home screen, including the Settings gear, version, and legend, still fits on one phone screen without scrolling at 412 x 915, 393 x 873, 360 x 800, and 360 x 740.
 
+## Header (v1.13)
+
+The "Artistry Suite" header is the logo image (paver mark, wordmark, and "For Hardscaping Experts"). In v1.13 the header uses `assets/logo-header.png`, the same logo trimmed to its artwork, and it grows to fill the space between the left edge and the mute button: about 340 px wide at 412 px (the visible logo was about 228 px wide before), 321 px at 393 px, and 288 px at 360 px. The logo is centered in that space, with about 12 px to the left edge and 8 px before the mute button. On Settings the hub button shows on the left, so the logo stays between the two buttons. The header's vertical padding is 8 px instead of 10 px, so the taller logo does not make the header taller.
+
 ## Status lights
 
 A small light sits under each app's name.
@@ -43,7 +47,7 @@ Next to each status light, a small label shows that app's version, for example `
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.11. The bigger icons preview is v1.12 on the local `bigger-icons` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
+The live site is v1.12. The bigger header title preview is v1.13 on the local `bigger-header-title` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
 
 
 ## Copy link
@@ -59,7 +63,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.12)
+- Version (v1.13)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`, `asp-settings`, and sound only in Artistry Cam's `ac-settings`, since Cam has no language or theme setting yet) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 

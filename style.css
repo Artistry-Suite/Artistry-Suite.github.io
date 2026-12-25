@@ -46,10 +46,16 @@ header {
   position: relative;
   background: var(--header-bg);
   border-bottom: 2px solid var(--accent);
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 56px 10px;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 60px 8px 12px;
   text-align: center;
 }
-header img { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto; }
+/* v1.13: the header uses a copy of the logo trimmed to its artwork
+ * (assets/logo-header.png), so the wordmark can grow to fill the header.
+ * On the home screen the left hub button is hidden, so the logo uses that
+ * space and sits centered between the left edge and the mute button. */
+header img { width: 100%; max-width: none; height: auto; display: block; margin: 0 auto; }
+/* On Settings the hub button shows on the left, so keep room for both buttons. */
+header:has(#home-btn:not(.hidden)) { padding-left: 60px; padding-right: 60px; }
 .s {
   background: var(--card);
   border: 1px solid var(--card-border);

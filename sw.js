@@ -1,4 +1,4 @@
-const CACHE = "artistry-suite-home-v1-12";
+const CACHE = "artistry-suite-home-v1-13";
 
 /* This worker is registered with scope "/", so it can be the org-root PWA.
  * It must not intercept or cache the other apps, which have their own
@@ -20,7 +20,7 @@ const ASSETS = [
   "/icons/apple-touch-icon.png", "/icons/hub.svg",
   "/icons/apps/intake.png", "/icons/apps/routes.png",
   "/icons/apps/templates.png", "/icons/apps/estimates.png", "/icons/apps/ar.png",
-  "/sounds/click.mp3", "/assets/logo.png"
+  "/sounds/click.mp3", "/assets/logo.png", "/assets/logo-header.png"
 ];
 
 function pathnameOf(requestOrUrl) {
