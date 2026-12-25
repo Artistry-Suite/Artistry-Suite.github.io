@@ -45,7 +45,7 @@ window.ARTISTRY_SUITE_APPS = {
   ar: {
     id: "ar",
     label: "AR",
-    url: "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13",
+    url: "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.17",
     icon: "icons/apps/ar.png"
   }
 };

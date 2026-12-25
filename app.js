@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v1.14";
+  var APP_VERSION = "v1.15";
   var SETTINGS_KEY = "artistry-suite-prefs";
   var SUITE_CONN_KEY = "artistry-suite-connection";
   var SIBLINGS = [
@@ -298,7 +298,7 @@
 
   /* ---------------- app tiles ---------------- */
   var AR_PACKAGE = "com.artistry.armeasure";
-  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13";
+  var AR_FALLBACK = "https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.17";
   var AR_INTENT = "intent://open#Intent;scheme=artistryar;package=com.artistry.armeasure;S.browser_fallback_url=" + encodeURIComponent(AR_FALLBACK) + ";end";
   var STATUS_TIMEOUT_MS = 4000;
   var STATUS_CLASSES = "is-checking is-live is-down is-installed is-missing is-unknown";
@@ -493,11 +493,16 @@
     }).then(finish, function () { return finish({ state: "down", version: "" }); });
   }
   /* AR is a native Android app, so its installed version cannot be read from
-   * the web. The label shows the latest released build, taken from the
-   * release link the AR tile falls back to. */
+   * the web. The label shows the latest release, taken from the release link
+   * the AR tile falls back to: "v1.17" from .../releases/tag/v1.17, matching
+   * the v1.x labels of the other tiles. Older links such as
+   * .../releases/tag/v1.0-build13 still show "Build 13". */
   function arBuildLabel() {
-    var m = /build(\d+)/i.exec(appUrl("ar") || AR_FALLBACK);
-    return m ? "Build " + m[1] : "";
+    var url = appUrl("ar") || AR_FALLBACK;
+    var b = /build(\d+)/i.exec(url);
+    if (b) return "Build " + b[1];
+    var v = /\/releases\/tag\/v?(\d+(?:\.\d+){1,3})(?:[\/?#]|$)/i.exec(url);
+    return v ? "v" + v[1] : "";
   }
   function setVersion(id, text) {
     var el = $("version-" + id);
