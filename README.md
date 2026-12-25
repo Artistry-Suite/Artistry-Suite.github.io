@@ -30,6 +30,10 @@ Launchpad is the only tile with extra buttons, so it gets the top row. That row 
 
 The "Artistry Suite" header is the logo image (paver mark, wordmark, and "For Hardscaping Experts"). In v1.13 the header uses `assets/logo-header.png`. It was first the same logo trimmed to its artwork, then redrawn in the Cinzel style of the artistrypavers.com header: the same 3-paver mark, a Cinzel Decorative Regular "A", "RTISTRY SUITE" and "FOR HARDSCAPING EXPERTS" in Cinzel Regular, and thin rules beside the tagline. The fonts are baked into the PNG, so the installed app needs no font download. The logo grows to fill the space between the left edge and the mute button: about 340 px wide at 412 px (the visible logo was about 228 px wide before), 321 px at 393 px, and 288 px at 360 px. The logo is centered in that space, with about 12 px to the left edge and 8 px before the mute button. On Settings the hub button shows on the left, so the logo stays between the two buttons. The header's vertical padding is 8 px instead of 10 px, so the bigger logo does not make the header taller.
 
+## Header "A" alignment (v1.14)
+
+In v1.13 the Cinzel Decorative "A" was sized from the taller Cinzel Decorative "H", so its peak sat about 8% of the cap height below the top of "RTISTRY SUITE", and it was spaced from the swash tip, which left a wide gap before the "R". In v1.14 the "A" is drawn about 20% larger so its peak rises about 9% of the cap height above the cap line, like the artistrypavers.com logo, with its left foot still on the baseline and only the swash dipping below it. The "A" is also moved right so it sits next to the "R" with spacing like the website logo. The paver mark, "RTISTRY SUITE", the rules, and "FOR HARDSCAPING EXPERTS" are unchanged. `assets/logo-header.png` is 1600 x 249.
+
 ## Status lights
 
 A small light sits under each app's name.
@@ -47,7 +51,7 @@ Next to each status light, a small label shows that app's version, for example `
 
 Lights are rechecked when the page loads, when it becomes visible again, and when the device goes online or offline. Taps are never blocked by a check.
 
-The live site is v1.12. The bigger header title preview is v1.13 on the local `bigger-header-title` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
+The live site is v1.13. The header "A" alignment fix is v1.14 on the local `fix-cinzel-a` branch and is not published until Victor approves it. If the AR app is not installed, or you are not on Android, the AR tile opens the Build 13 release page at https://github.com/Artistry-Suite/artistry-ar/releases/tag/v1.0-build13.
 
 
 ## Copy link
@@ -63,7 +67,7 @@ The same set the other Artistry web apps use, minus per-app options that don't a
 - Sound (On / Off), plus the mute button in the header
 - Client list connection (URL, private key, Test connection), stored only on the device under the shared key `artistry-suite-connection`
 - A Backup & Restore note: this home screen has no projects of its own, so backups stay in Estimates, Route, and Templates. The connection key is never included in a backup.
-- Version (v1.13)
+- Version (v1.14)
 
 Language, theme, and sound are stored under `artistry-suite-prefs` and, when you change them here, are also written into the other apps' existing settings keys (`ae-settings`, `lp-settings`, `route-settings`, `artistry-settings`, `asp-settings`, and sound only in Artistry Cam's `ac-settings`, since Cam has no language or theme setting yet) so those apps pick up the same look and language. The private key is never in this repo, in `config.js`, or in a backup.
 
